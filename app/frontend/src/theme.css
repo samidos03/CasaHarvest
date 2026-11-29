@@ -305,3 +305,26 @@ footer { color: var(--ch-gris); font-size: .82rem; }
 .ch-barrage-mini { display: flex; flex-direction: column; align-items: center; text-align: center; padding: .6rem .4rem; border: 1px solid #e4e8e3; border-radius: .8rem; background: #fff; }
 .ch-reservoir.petit { width: 70px; height: 86px; }
 .ch-reservoir.petit b { font-size: 1rem; }
+
+/* ---------------------------------------------------------------- page À propos */
+.ch-apropos-icone {
+  flex: none; width: 2.6rem; height: 2.6rem; border-radius: .8rem; display: inline-flex; align-items: center;
+  justify-content: center; font-size: 1.35rem;
+}
+.ch-apropos-reponse { border: 1px solid #e4e8e3; border-top: 4px solid; border-radius: .8rem; padding: 1rem; background: #fcfdfb; }
+.ch-demarche { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; counter-reset: e; }
+.ch-demarche li { position: relative; }
+.ch-demarche li:not(:last-child)::after {
+  content: ""; position: absolute; top: 1.2rem; left: 3.1rem; right: -.6rem; height: 2px;
+  background: repeating-linear-gradient(90deg, #b8c4bc 0 6px, transparent 6px 11px);
+}
+.ch-demarche .pastille {
+  width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--ch-vert-clair); color: var(--ch-vert);
+  display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin-bottom: .5rem;
+}
+@media (max-width: 991.98px) {
+  .ch-demarche { grid-template-columns: 1fr; gap: .8rem; }
+  .ch-demarche li { padding-left: 3.2rem; min-height: 2.4rem; }
+  .ch-demarche .pastille { position: absolute; left: 0; top: 0; }
+  .ch-demarche li:not(:last-child)::after { display: none; }
+}

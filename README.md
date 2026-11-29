@@ -1,4 +1,10 @@
+<p align="center">
+  <img src="app/frontend/public/img/logo-complet.jpg" alt="Logo CasaHarvest" width="320">
+</p>
+
 # 🌾 CasaHarvest — de l'eau à la récolte, de la récolte au marché
+
+![Page d'accueil de CasaHarvest](docs/images/accueil.jpg)
 
 **CasaHarvest** est un projet de Master IA/ML : une plateforme web d'apprentissage automatique consacrée à la
 **région Casablanca-Settat**. Elle suit la chaîne complète **pluie → humidité du sol → récolte → eau des barrages →
@@ -10,6 +16,7 @@ Sidi Bennour, Berrechid, Benslimane, Nouaceur et Médiouna.
 
 ## Sommaire
 
+- [Aperçu](#aperçu)
 - [Fonctionnalités](#fonctionnalités)
 - [Résultats principaux](#résultats-principaux)
 - [Technologies](#technologies)
@@ -20,6 +27,22 @@ Sidi Bennour, Berrechid, Benslimane, Nouaceur et Médiouna.
 - [Données et sources](#données-et-sources)
 - [API](#api)
 - [Limites connues](#limites-connues)
+
+## Aperçu
+
+| Espace citoyen | Espace citoyen (arabe) |
+|---|---|
+| ![Espace citoyen](docs/images/citoyen.png) | ![Espace citoyen en arabe](docs/images/citoyen-arabe.png) |
+| **Espace étudiant** | **À propos** |
+| ![Espace étudiant](docs/images/etudiant.png) | ![Page À propos](docs/images/a-propos.png) |
+
+| Module 1 · Récolte | Module 2 · Eau & sécheresse | Module 3 · Prix du marché |
+|---|---|---|
+| ![Récolte](docs/images/recolte.png) | ![Sécheresse](docs/images/secheresse.png) | ![Prix](docs/images/prix.png) |
+| **Module 4 · Tourisme** | **Module 5 · Déchets ménagers** | **Module 6 · Qualité de l'air** |
+| ![Tourisme](docs/images/tourisme.png) | ![Déchets](docs/images/dechets.png) | ![Qualité de l'air](docs/images/air.png) |
+
+Captures prises sur l'application lancée en local (`http://localhost:8000`), dans `docs/images/`.
 
 ## Fonctionnalités
 
@@ -65,6 +88,12 @@ L'application comprend aussi une page d'**accueil** (chiffres clés et les deux 
 | 🌱 Humidité du sol | ERA5-Land (Open-Meteo), 2009 → oct. 2026 | Ridge / forêt aléatoire / XGBoost vs persistance | R² 0,70 à 1 mois (persistance : 0,49) |
 | 🌾 Récoltes | HCP par province (FEWS NET) : blé tendre, blé dur, orge, 2010-2023 | Ridge / forêt aléatoire / XGBoost, validation « une campagne laissée de côté » | XGBoost : 6,8 q/ha d'erreur, R² 0,48 ; 2026 : 22,9 Mqx prévus (officiel : 25,8) ; zones à risque ; scénarios 2027 |
 | 💧 Barrage Al Massira | 39 relevés officiels 2019-2026 (ministère de l'Équipement et de l'Eau, via la presse) | Bilan hydrique calibré + ensemble de scénarios de pluie | Niveau à 7, 30 et 90 jours avec intervalle à 80 % ; risque de pénurie |
+
+Figures produites par les scripts d'entraînement :
+
+| Prix (XGBoost hebdomadaire) | Module 1 · Rendement | Module 2 · Sécheresse |
+|---|---|---|
+| ![Figure prix XGBoost](ml/resultats/fig1_xgb_hebdo.png) | ![Figure rendement](ml/resultats/fig_m1_rendement.png) | ![Figure sécheresse](ml/resultats/fig_m2_secheresse.png) |
 
 Les métriques détaillées sont dans `ml/resultats/` (par exemple `r_recolte_metriques.csv`, `r_sol_metriques.csv`).
 
@@ -166,6 +195,7 @@ CasaHarvest/
 │   ├── run_region.py, run_casaharvest.py, run_all.py, run_ville.py      scripts d'entraînement et d'évaluation
 │   ├── resultats/             métriques, prévisions et figures produites par les scripts
 │   └── *.ipynb                notebooks du projet
+├── docs/images/               captures d'écran de l'application (utilisées dans ce README)
 └── requirements.txt
 ```
 

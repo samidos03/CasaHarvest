@@ -39,8 +39,6 @@ Sidi Bennour, Berrechid, Benslimane, Nouaceur et Médiouna.
 | Module 1 · Récolte | Module 2 · Eau & sécheresse | Module 3 · Prix du marché |
 |---|---|---|
 | ![Récolte](docs/images/recolte.png) | ![Sécheresse](docs/images/secheresse.png) | ![Prix](docs/images/prix.png) |
-| **Module 4 · Tourisme** | **Module 5 · Déchets ménagers** | **Module 6 · Qualité de l'air** |
-| ![Tourisme](docs/images/tourisme.png) | ![Déchets](docs/images/dechets.png) | ![Qualité de l'air](docs/images/air.png) |
 
 Captures prises sur l'application lancée en local (`http://localhost:8000`), dans `docs/images/`.
 

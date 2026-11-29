@@ -42,19 +42,9 @@ Sidi Bennour, Berrechid, Benslimane, Nouaceur et Médiouna.
 | 2 · 💧 Eau & sécheresse | `/secheresse` | Y aura-t-il une sécheresse dans 1 à 3 mois ? | Ridge (indice SPI-3) |
 | 3 · 🧺 Prix du marché | `/prix` | Quel prix de gros pour 19 fruits, légumes et viandes ? | XGBoost (1 à 8 semaines) |
 
-**Volet ville — Marrakech, Agadir, Fès, Essaouira, Chefchaouen, Casablanca, Tanger**
+Les modules s'enchaînent : la sécheresse explique la récolte, la récolte pèse sur les prix.
 
-| Module | Page | Question | Modèle |
-|---|---|---|---|
-| 4 · 🧳 Tourisme | `/tourisme` | Combien de nuitées dans 1 à 12 mois ? Quelle destination risque la surfréquentation ? | Gradient boosting quantile + calibration conforme |
-| 5 · 🗑️ Déchets ménagers | `/dechets` | Combien de tonnes par quartier ? Combien de camions, quelles tournées ? | K-means + XGBoost ; tournées Clarke-Wright + 2-opt |
-| 6 · 🌬️ Qualité de l'air | `/air` | Quel PM10 / NO₂ de J+1 à J+3, à chaque station ? | XGBoost quantile + calibration conforme par station |
-
-Les modules s'enchaînent : la sécheresse explique la récolte, la récolte pèse sur les prix ; les nuitées prévues par le
-module 4 alimentent la prévision de déchets du module 5 ; la météo réelle (ERA5-Land) nourrit l'air, le tourisme et les
-déchets.
-
-L'application comprend aussi une page d'**accueil** (chiffres clés et les deux chaînes animées) et une page
+L'application comprend aussi une page d'**accueil** (chiffres clés et la chaîne eau → récolte → marché) et une page
 **À propos** (schéma grand public, données, limites).
 
 ## Résultats principaux
@@ -132,10 +122,6 @@ python ml/run_region.py                  # modèles pluie, sol, récolte, barrag
 python data/construire_casaharvest.py    # données des modules 1 et 2
 python ml/run_casaharvest.py             # modules récolte et sécheresse (m1_*, m2_*)
 python ml/run_all.py                     # module prix (XGBoost)
-
-# volet ville
-python data/construire_ville.py          # données des modules 4, 5 et 6 (data/ville/)
-python ml/run_ville.py                   # tourisme, déchets, air (v4_*, v5_*, v6_*), ~2 minutes
 ```
 
 Facultatif, sur un PC connecté à Internet : télécharger ERA5-Land par province (avec température minimale), le NDVI
@@ -153,17 +139,16 @@ CasaHarvest/
 │   ├── backend/main.py        API FastAPI : lit les données et résultats, sert le JSON et l'interface compilée
 │   └── frontend/              interface React (Vite)
 │       └── src/
-│           ├── pages/         Accueil, Citoyen, Etudiant, Secheresse, Recolte, Prix, Tourisme, Dechets, Air, APropos
+│           ├── pages/         Accueil, Citoyen, Etudiant, Secheresse, Recolte, Prix, APropos
 │           └── components/    cartes (CarteRegion, CarteSvg), chaîne animée, film de présentation, composants UI
 ├── data/                      collecte et préparation des données
 │   ├── collecte_*.py          téléchargement (presse marocaine, météo, provinces…)
 │   ├── construire_*.py        construction des tables utilisées par les modèles
 │   ├── region/                9 provinces : pluie CHIRPS, climat, sols, rendements, relevés Al Massira, carte
-│   ├── casaharvest/           modules 1 et 2 : rendements et climat par zone, sources HCP / FEWS NET
-│   └── ville/                 modules 4, 5 et 6 : tourisme, déchets, qualité de l'air
+│   └── casaharvest/           modules 1 et 2 : rendements et climat par zone, sources HCP / FEWS NET
 ├── ml/
-│   ├── region.py, rendement.py, secheresse.py, ville.py, xgb_hebdo.py   modèles
-│   ├── run_region.py, run_casaharvest.py, run_all.py, run_ville.py      scripts d'entraînement et d'évaluation
+│   ├── region.py, rendement.py, secheresse.py, xgb_hebdo.py   modèles
+│   ├── run_region.py, run_casaharvest.py, run_all.py      scripts d'entraînement et d'évaluation
 │   ├── resultats/             métriques, prévisions et figures produites par les scripts
 │   └── *.ipynb                notebooks du projet
 └── requirements.txt
@@ -180,11 +165,6 @@ CasaHarvest/
   producteur FAOSTAT.
 - **Limites administratives** : geoBoundaries (Maroc, niveau 2).
 
-> **Données du volet ville** : les séries par destination, par quartier et par station ne sont pas publiées en open
-> data. `data/construire_ville.py` les **simule en les calibrant** sur des chiffres publics (Observatoire du tourisme,
-> tonnages publiés de Casablanca et Marrakech, niveaux de PM10 / NO₂ mesurés) et sur la météo et le calendrier réels.
-> Remplacer les fichiers de `data/ville/` par de vraies données (mêmes colonnes) suffit à réentraîner les modèles.
-
 ## API
 
 Toutes les routes sont en lecture (`GET`) et renvoient du JSON :
@@ -196,9 +176,6 @@ Toutes les routes sont en lecture (`GET`) et renvoient du JSON :
 | `/api/rendement/...` | module 1 : séries, prévision régionale, simulateur, évaluation |
 | `/api/secheresse/...` | module 2 : état SPI-3, séries, évaluation |
 | `/api/prix/...` | module 3 : produits, prévisions, marché, évaluation |
-| `/api/tourisme/...` | module 4 : destinations, séries, évaluation |
-| `/api/dechets/...` | module 5 : quartiers, séries, tournées, évaluation |
-| `/api/air/...` | module 6 : stations, séries, évaluation |
 
 Si un fichier de résultats manque, l'API répond `503` en indiquant le script à relancer.
 
@@ -211,4 +188,3 @@ Si un fichier de résultats manque, l'API répond `503` en indiquant le script �
 - Les rendements 2024-2026 ne sont pas encore publiés par province.
 - La pluie du mois suivant n'est pas prévisible avec les données disponibles (RPSS ≈ 0) : l'application le dit
   explicitement plutôt que d'afficher une fausse prévision.
-- Les données du volet ville sont simulées (voir [Données et sources](#données-et-sources)).

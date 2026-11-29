@@ -5,9 +5,6 @@ import Accueil from "./pages/Accueil";
 import Prix from "./pages/Prix";
 import Recolte from "./pages/Recolte";
 import Secheresse from "./pages/Secheresse";
-import Tourisme from "./pages/Tourisme";
-import Dechets from "./pages/Dechets";
-import Air from "./pages/Air";
 import APropos from "./pages/APropos";
 import Citoyen from "./pages/Citoyen";
 import Etudiant from "./pages/Etudiant";
@@ -17,9 +14,6 @@ export const MODULES = {
     ["/prix", "Prix du marché de gros", "bi-basket"],
     ["/secheresse", "Sécheresse (4 zones, version 1)", "bi-cloud-drizzle"],
     ["/recolte", "Récolte (4 zones, version 1)", "bi-flower1"],
-    ["/tourisme", "Tourisme", "bi-luggage"],
-    ["/dechets", "Déchets ménagers", "bi-trash3"],
-    ["/air", "Qualité de l'air", "bi-wind"],
   ],
 };
 
@@ -69,9 +63,6 @@ export default function App() {
           <Route path="/secheresse" element={<Secheresse />} />
           <Route path="/recolte" element={<Recolte />} />
           <Route path="/prix" element={<Prix />} />
-          <Route path="/tourisme" element={<Tourisme />} />
-          <Route path="/dechets" element={<Dechets />} />
-          <Route path="/air" element={<Air />} />
           <Route path="/a-propos" element={<APropos />} />
           <Route path="*" element={<Accueil />} />
         </Routes>

@@ -91,9 +91,6 @@ export default function Accueil() {
         <div className="small text-secondary mb-2">Autres analyses CasaHarvest</div>
         <div className="d-flex flex-wrap gap-2">
           <Link className="btn btn-sm btn-outline-secondary" to="/prix">🧺 Prix du marché de gros de Casablanca</Link>
-          <Link className="btn btn-sm btn-outline-secondary" to="/tourisme">🧳 Tourisme</Link>
-          <Link className="btn btn-sm btn-outline-secondary" to="/dechets">🗑️ Déchets ménagers</Link>
-          <Link className="btn btn-sm btn-outline-secondary" to="/air">🌬️ Qualité de l'air</Link>
         </div>
       </div>
     </>

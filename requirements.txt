@@ -1,0 +1,14 @@
+# Dépendances Python de CasaHarvest (API, modèles et scripts de données)
+numpy
+pandas
+scikit-learn
+xgboost
+scipy
+matplotlib
+openpyxl          # lecture / écriture des fichiers .xlsx (scripts de data/)
+fastapi
+uvicorn
+# facultatif : génération des notebooks (ml/creer_notebook*.py)
+# nbformat
+# nbconvert
+# ipython

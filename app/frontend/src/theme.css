@@ -361,3 +361,10 @@ footer { color: var(--ch-gris); font-size: .82rem; }
   .ch-video-legende .titre { font-size: 1rem; }
   .ch-video-legende .sous { display: none; }
 }
+
+/* vidéo bord à bord : sort du conteneur et prend toute la largeur de la fenêtre */
+.ch-video-pleine { width: 100vw; position: relative; left: 50%; margin-left: -50vw; background: #000; }
+.ch-video-pleine .ch-video-cadre { aspect-ratio: auto; height: min(56.25vw, calc(100vh - 70px)); min-height: 220px; }
+.ch-video-pleine video { object-fit: contain; }
+.ch-video-pleine .ch-video-legende { left: max(1.4rem, calc(50vw - 640px)); }
+html, body { overflow-x: clip; }  /* la vidéo en 100vw ne doit pas créer de défilement horizontal */

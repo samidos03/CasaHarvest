@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 
 /**
  * Vidéo de présentation du projet (fichier public/video/casaharvest-problematique.mp4, 2 min 38).
+ * Affichée sur toute la largeur de l'écran, bord à bord.
  * Avant la lecture : une affiche (image de fond) avec un gros bouton lecture ; au clic, la vidéo démarre avec ses contrôles.
  */
 export default function VideoProjet({ titre = "Agriculture, eau et prix alimentaires au Maroc", sousTitre = "La problématique de CasaHarvest en 2 min 38" }) {
@@ -12,7 +13,7 @@ export default function VideoProjet({ titre = "Agriculture, eau et prix alimenta
     requestAnimationFrame(() => video.current?.play().catch(() => {}));
   };
   return (
-    <div className="ch-video ch-card overflow-hidden">
+    <div className="ch-video ch-video-pleine overflow-hidden">
       <div className="ch-video-cadre">
         <video ref={video} src="/video/casaharvest-problematique.mp4" poster="/video/affiche-problematique.jpg"
           controls={lance} preload="none" playsInline className={lance ? "" : "invisible"} aria-label={titre} />

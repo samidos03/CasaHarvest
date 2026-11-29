@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { ICONES, useApi } from "../api";
 import { Etat } from "../components/Ui";
 import CarteRegion, { NOMS_AR } from "../components/CarteRegion";
+import { BarragesCitoyen } from "../components/BarragesRegion";
 
 const PRODUITS_AR = {
   Tomate: "طماطم", "Pomme de terre": "بطاطس", "Oignon frais": "بصل", "Oignon sec": "بصل يابس", Carotte: "جزر",
@@ -391,6 +392,7 @@ export default function Citoyen() {
       {section === "prix" && <SectionPrix t={t} ar={ar} />}
       {section !== "prix" && <ChoixProvince province={province} setProvince={setProvince} t={t} ar={ar} />}
       {section === "eau" && <SectionEau province={province} t={t} ar={ar} />}
+      {section === "eau" && <BarragesCitoyen ar={ar} />}
       {section === "recolte" && <SectionRecolte province={province} t={t} ar={ar} />}
       <div className="ch-card p-3 mt-3">
         <div className="fw-bold mb-1">{t.comprendre}</div>

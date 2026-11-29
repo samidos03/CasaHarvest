@@ -9,6 +9,7 @@ import { COULEURS, moisFr, nf, useApi } from "../api";
 import { Choix, Etat, Hero, Kpi, Section } from "../components/Ui";
 import CarteRegion from "../components/CarteRegion";
 import { BarragesSynthetiques, RendementSynthetique } from "../components/Synthetique";
+import { BarragesEtudiant } from "../components/BarragesRegion";
 import Prix from "./Prix";
 import Recolte from "./Recolte";
 import Secheresse from "./Secheresse";
@@ -464,6 +465,7 @@ const DONNEES = [
   ["Récolte", "Type de sol", "Argile, sable, limon, carbone, pH", "SoilGrids 2.0 (ISRIC)", "collecte", "description qualitative en attendant"],
   ["Récolte", "Données géographiques", "Limites des 9 préfectures et provinces", "geoBoundaries ADM2", "reel", "—"],
   ["Barrage", "Stock d'eau / remplissage", "Volume (Mm³) et taux (%) d'Al Massira", "Ministère de l'Équipement et de l'Eau (presse)", "reel", "39 relevés 2019-2026"],
+  ["Barrage", "Autres barrages de la région", "Taux et volume : Sidi Mohammed Ben Abdellah, El Himer, El Mellah, Tamesna, Ain Kouachia, Zamrine, Daourat, Imfout, Sidi Said Maachou", "Ministère de l'Équipement et de l'Eau, ABH (presse)", "reel", "relevés irréguliers 2015-2026 ; certains récents = estimation satellite"],
   ["Barrage", "Capacité", "2 649,5 Mm³", "Ministère de l'Équipement et de l'Eau", "reel", "—"],
   ["Barrage", "Apports hydriques", "Volume entrant", "ABH Oum Er-Rbia", "approx", "estimés par la pluie efficace (non publiés en série)"],
   ["Barrage", "Consommation d'eau", "Eau potable (Casablanca ≈ 225 Mm³/an) et irrigation", "Presse (Médias24)", "approx", "ordre de grandeur"],
@@ -500,7 +502,7 @@ const SECTIONS = {
   prix: { titre: "Prix et perspectives des prix", ic: "🧺", sous: "Marché de gros de Casablanca · XGBoost 1 à 8 semaines",
     onglets: [["prix", "🧺 Prévision des prix"]] },
   eau: { titre: "Eau, sécheresse et barrages", ic: "💧", sous: "Pluie, sol, SPI, Al Massira et labo synthétique",
-    onglets: [["pluie", "🌧️ Précipitations"], ["sol", "🌱 Humidité du sol"], ["secheresse", "🏜️ Sécheresse (SPI-3)"], ["barrage", "💧 Barrage Al Massira"], ["barrages-labo", "🧪 3 barrages & autonomie (synthétique)"]] },
+    onglets: [["pluie", "🌧️ Précipitations"], ["sol", "🌱 Humidité du sol"], ["secheresse", "🏜️ Sécheresse (SPI-3)"], ["barrages", "🏞️ Tous les barrages"], ["barrage", "💧 Al Massira : prévision"], ["barrages-labo", "🧪 3 barrages & autonomie (synthétique)"]] },
   recolte: { titre: "Récolte de céréales et rendement", ic: "🌾", sous: "Récoltes HCP, prévision, simulateur et labo synthétique",
     onglets: [["recolte", "🌾 Récoltes par province"], ["rendement", "🤖 Prévoir le rendement"], ["rendement-labo", "🧪 Labo rendement (synthétique)"]] },
   donnees: { titre: "Données et méthode", ic: "🗂️", sous: "Ce qui est réel, approché, simulé", onglets: [["donnees", "🗂️ Données & méthode"]] },
@@ -537,6 +539,7 @@ export default function Etudiant() {
       {onglet === "pluie" && <Pluie province={province} setProvince={setProvince} provs={provs.data} />}
       {onglet === "sol" && <Sol province={province} setProvince={setProvince} provs={provs.data} />}
       {onglet === "secheresse" && <Secheresse integre />}
+      {onglet === "barrages" && <BarragesEtudiant />}
       {onglet === "barrage" && <Barrage />}
       {onglet === "barrages-labo" && <BarragesSynthetiques />}
       {onglet === "recolte" && <Recoltes province={province} setProvince={setProvince} />}

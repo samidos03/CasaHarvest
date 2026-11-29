@@ -51,7 +51,7 @@ L'application est organisée autour de **3 sections**, présentes à la fois dan
 | Section | Espace citoyen (`/citoyen`) | Espace étudiant (`/etudiant`) | Modèle |
 |---|---|---|---|
 | 1 · 🧺 Prix et perspectives des prix | une carte par produit : prix d'aujourd'hui, flèche « va baisser / augmenter / reste stable » dans 1 ou 2 mois, fiabilité | prévision produit par produit, vue marché, backtest et importance des variables | XGBoost (1 à 8 semaines) |
-| 2 · 💧 Eau, sécheresse et barrages | par province : pluie de la saison, sol sec ou humide, barrage Al Massira et risque de pénurie | précipitations CHIRPS, humidité du sol, sécheresse SPI-3 (4 zones), Al Massira à 7/30/90 jours, **labo : 3 barrages et autonomie en eau de Casablanca** | Ridge, forêt aléatoire, XGBoost, bilan hydrique, gradient boosting + conformal |
+| 2 · 💧 Eau, sécheresse et barrages | par province : pluie de la saison, sol sec ou humide, barrage Al Massira et risque de pénurie ; **les 10 barrages de la région** | précipitations CHIRPS, humidité du sol, sécheresse SPI-3 (4 zones), **les 10 barrages de la région** (tableau, évolution, totaux, incohérences), Al Massira à 7/30/90 jours, **labo : 3 barrages et autonomie en eau de Casablanca** | Ridge, forêt aléatoire, XGBoost, bilan hydrique, gradient boosting + conformal |
 | 3 · 🌾 Récolte de céréales et rendement | par province : récolte 2026, dernières campagnes, scénarios 2027 selon la pluie de l'hiver | récoltes HCP par province, prévision du rendement avec simulateur climatique, **labo : rendement 2000-2025** | Hybride XGBoost + garde-fou Ridge |
 
 - **Espace citoyen** : visualisations simples (codes couleur, flèches, jauges), en **français** et en **arabe**
@@ -180,7 +180,7 @@ CasaHarvest/
 ├── data/                      collecte et préparation des données
 │   ├── collecte_*.py          téléchargement (presse marocaine, météo, provinces…)
 │   ├── construire_*.py        construction des tables utilisées par les modèles
-│   ├── region/                9 provinces : pluie CHIRPS, climat, sols, rendements, relevés Al Massira, carte
+│   ├── region/                9 provinces : pluie CHIRPS, climat, sols, rendements, relevés des barrages, carte
 │   ├── casaharvest/           modules 1 et 2 : rendements et climat par zone, sources HCP / FEWS NET
 │   └── synthetique/           jeux de données SIMULÉS (rendement, barrages, offre/demande) et leurs générateurs
 ├── ml/
@@ -201,6 +201,9 @@ CasaHarvest/
 - **Récoltes** : statistiques HCP par province (via FEWS NET) et production végétale nationale 2010-2022.
 - **Barrage Al Massira** : relevés officiels du ministère de l'Équipement et de l'Eau publiés dans la presse ; chaque
   relevé garde son lien source (`data/region/barrage_al_massira_releves.csv`).
+- **Autres barrages de la région** (Sidi Mohammed Ben Abdellah, Tamesna, El Mellah, El Himer, Ain Kouachia, Zamrine,
+  Daourat, Imfout, Sidi Said Maachou) : relevés de presse 2015-2026 avec source, type de valeur (relevé officiel,
+  estimation satellite, valeur N-1 citée) et incohérences notées (`data/region/barrages_region_releves.csv`).
 - **Prix** : prix de gros hebdomadaires de Casablanca extraits de la presse marocaine (français et arabe), prix
   producteur FAOSTAT.
 - **Limites administratives** : geoBoundaries (Maroc, niveau 2).

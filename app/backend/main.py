@@ -400,6 +400,47 @@ def region_barrage():
             "info": jlire("r_barrage_info.json")}
 
 
+BARRAGES_AR = {"Al Massira": "المسيرة", "Sidi Mohammed Ben Abdellah": "سيدي محمد بن عبد الله", "El Himer": "الحيمر",
+               "El Mellah": "المالح", "Tamesna": "تامسنا", "Ain Kouachia": "عين القواشية", "Zamrine": "زمرين",
+               "Daourat": "الدورات", "Imfout": "إمفوت", "Sidi Said Maachou": "سيدي سعيد معاشو"}
+
+
+@lru_cache
+def barrages_region_df():
+    b = pd.read_csv(REGION / "barrages_region_releves.csv").sort_values(["barrage", "date_releve"])
+    return b
+
+
+@app.get("/api/region/barrages")
+def region_barrages():
+    """Tous les barrages de la région (relevés de presse ; estimations satellite signalées comme telles)."""
+    b = barrages_region_df()
+    totaux = b[b.barrage.str.startswith("Total")]
+    b = b[~b.barrage.str.startswith("Total")]
+    fiches = []
+    for nom, g in b.groupby("barrage"):
+        off = g[g.type_valeur == "releve"]
+        dernier = g[g.type_valeur != "meme_date_annee_precedente"].iloc[-1]
+        d_off = off.iloc[-1] if len(off) else None
+        cap = g.capacite_Mm3.dropna()
+        fiches.append({
+            "barrage": nom, "nom_ar": BARRAGES_AR.get(nom, nom), "bassin": g.bassin.iloc[0],
+            "capacite_Mm3": cap.iloc[-1] if len(cap) else None, "n_releves": len(g),
+            "dernier": {"date": dernier.date_releve, "taux_pct": dernier.taux_pct, "volume_Mm3": dernier.volume_Mm3,
+                        "type": dernier.type_valeur, "source": dernier.source, "url": dernier.url},
+            "dernier_officiel": None if d_off is None else {"date": d_off.date_releve, "taux_pct": d_off.taux_pct,
+                                                            "volume_Mm3": d_off.volume_Mm3, "source": d_off.source,
+                                                            "url": d_off.url},
+            "ancien": dernier.date_releve < "2025-01-01",
+        })
+    fiches.sort(key=lambda f: -(f["capacite_Mm3"] or 0))
+    cols = ["barrage", "bassin", "date_releve", "taux_pct", "volume_Mm3", "capacite_Mm3", "type_valeur", "source", "url",
+            "remarque"]
+    return {"barrages": propre(fiches), "releves": lignes(b[cols]), "totaux": lignes(totaux[cols]),
+            "types": {"releve": "relevé officiel (presse)", "estimation_satellite": "estimation satellite (non officielle)",
+                      "meme_date_annee_precedente": "valeur de l'année précédente citée dans un article"}}
+
+
 @app.get("/api/region/evaluation-pluie")
 def region_eval_pluie():
     return lignes(lire("r_pluie_terciles.csv"))[0]

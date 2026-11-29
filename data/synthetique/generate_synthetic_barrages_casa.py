@@ -9,8 +9,12 @@ Sorties :
   barrages_casa_synthetique_journalier.csv   (1 ligne = 1 barrage x 1 jour)
   offre_demande_casa_synthetique_journalier.csv (agrégat régional : offre vs demande AEP)
 """
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
+
+ICI = Path(__file__).resolve().parent  # les CSV sont écrits à côté du script (data/synthetique/)
 
 rng = np.random.default_rng(2026)
 dates = pd.date_range("2005-01-01", "2026-10-31", freq="D")
@@ -147,7 +151,7 @@ for col in ["pluie_bv_mm", "temp_moy_c", "apport_mm3"]:
     m = rng.random(len(df)) < 0.015
     df.loc[m, col] = np.nan
 df["type_donnee"] = "synthétique"
-df.to_csv("barrages_casa_synthetique_journalier.csv", index=False, encoding="utf-8-sig")
+df.to_csv(ICI / "barrages_casa_synthetique_journalier.csv", index=False, encoding="utf-8-sig")
 
 # ---------------------------------------------------------------------------
 # Agrégat offre / demande AEP du Grand Casablanca (simulé)
@@ -167,6 +171,6 @@ od["autonomie_jours"] = ((0.6 * od["stock_total_mm3"]) / od["demande_aep_casa_mm
 od["risque_penurie"] = pd.cut(od["autonomie_jours"], [-1, 180, 365, 730, 1e9],
                               labels=["très élevé", "élevé", "modéré", "faible"]).astype(str)
 od["type_donnee"] = "synthétique"
-od.reset_index().to_csv("offre_demande_casa_synthetique_journalier.csv", index=False, encoding="utf-8-sig")
+od.reset_index().to_csv(ICI / "offre_demande_casa_synthetique_journalier.csv", index=False, encoding="utf-8-sig")
 
 print(df.shape, od.shape)

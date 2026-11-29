@@ -5,11 +5,15 @@ Région Casablanca-Settat (9 préfectures/provinces), campagnes 2000-2025.
 /!\ Données ESTIMÉES / SIMULÉES — ne pas présenter comme données officielles.
 Les paramètres sont des ordres de grandeur plausibles, pas des chiffres HCP/DRA.
 
-Usage : python generate_synthetic_casa_settat.py
-Sortie : casa_settat_rendement_synthetique.csv
+Usage : python data/synthetique/generate_synthetic_casa_settat.py
+Sortie : data/synthetique/casa_settat_rendement_synthetique.csv
 """
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
+
+ICI = Path(__file__).resolve().parent  # les CSV sont écrits à côté du script (data/synthetique/)
 
 SEED = 42
 rng = np.random.default_rng(SEED)
@@ -147,6 +151,6 @@ for col in ["ndvi_max_mars", "humidite_sol_m3m3", "jours_gel", "rendement_qx_ha"
 df.loc[df["rendement_qx_ha"].isna(), ["production_qx"]] = np.nan
 
 df["type_donnee"] = "synthétique"
-df.to_csv("casa_settat_rendement_synthetique.csv", index=False, encoding="utf-8-sig")
+df.to_csv(ICI / "casa_settat_rendement_synthetique.csv", index=False, encoding="utf-8-sig")
 print(df.shape)
 print(df.head())

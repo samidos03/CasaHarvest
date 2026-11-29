@@ -1,0 +1,209 @@
+annee,province,culture,superficie_ha,rendement_qx_ha,prevu_qx_ha
+2020,Benslimane,blé dur,12957,18.85,22.011982
+2021,Benslimane,blé dur,13219,29.45,28.902864
+2022,Benslimane,blé dur,13853,4.85,10.17315
+2023,Benslimane,blé dur,12955,18.56,18.525574
+2024,Benslimane,blé dur,14561,17.36,20.00043
+2025,Benslimane,blé dur,16982,17.7,20.848032
+2020,Benslimane,blé tendre,20347,18.2,25.214338
+2021,Benslimane,blé tendre,22603,29.3,34.548664
+2022,Benslimane,blé tendre,23726,5.06,9.849368
+2023,Benslimane,blé tendre,20756,18.39,20.915188
+2024,Benslimane,blé tendre,25393,21.38,22.99493
+2025,Benslimane,blé tendre,27987,18.23,22.890114
+2020,Benslimane,olivier,6427,9.41,9.767208
+2021,Benslimane,olivier,6481,8.84,11.453573
+2022,Benslimane,olivier,6617,10.64,7.537002
+2023,Benslimane,olivier,6942,4.42,15.679779
+2024,Benslimane,olivier,6766,8.16,9.059221
+2025,Benslimane,olivier,6898,5.67,7.4688673
+2020,Benslimane,orge,12461,15.54,20.017902
+2021,Benslimane,orge,14052,27.41,28.995348
+2022,Benslimane,orge,13831,5.41,8.6809025
+2023,Benslimane,orge,12890,16.1,16.97796
+2024,Benslimane,orge,14050,16.61,19.916252
+2025,Benslimane,orge,16499,20.12,19.445766
+2020,Berrechid,blé dur,25375,8.2,7.6614304
+2021,Berrechid,blé dur,29946,19.21,21.397686
+2022,Berrechid,blé dur,23516,9.1,8.592243
+2023,Berrechid,blé dur,26955,11.84,16.399979
+2024,Berrechid,blé dur,26161,13.4,15.433848
+2025,Berrechid,blé dur,25580,9.17,11.24162
+2020,Berrechid,blé tendre,38344,10.05,7.1888127
+2021,Berrechid,blé tendre,50182,21.59,25.453115
+2022,Berrechid,blé tendre,35426,7.92,8.280527
+2023,Berrechid,blé tendre,40094,16.47,16.371027
+2024,Berrechid,blé tendre,37348,18.72,16.520569
+2025,Berrechid,blé tendre,37311,10.64,10.964235
+2021,Berrechid,olivier,5173,10.54,9.018004
+2022,Berrechid,olivier,5315,6.96,10.932016
+2023,Berrechid,olivier,5493,8.27,15.257903
+2025,Berrechid,olivier,5550,10.35,12.52438
+2020,Berrechid,orge,24305,6.71,6.713792
+2021,Berrechid,orge,31170,19.6,20.315218
+2022,Berrechid,orge,23633,7.0,7.7397184
+2023,Berrechid,orge,26399,14.0,15.246832
+2024,Berrechid,orge,24043,12.12,15.265073
+2025,Berrechid,orge,24243,8.51,10.159697
+2021,Casablanca,blé dur,86,30.8,33.87395
+2022,Casablanca,blé dur,90,15.88,16.468132
+2023,Casablanca,blé dur,97,17.85,18.64118
+2024,Casablanca,blé dur,100,15.1,16.102425
+2025,Casablanca,blé dur,97,23.39,19.346766
+2020,Casablanca,blé tendre,253,14.95,13.348589
+2021,Casablanca,blé tendre,268,36.85,36.44093
+2022,Casablanca,blé tendre,293,16.81,17.778582
+2023,Casablanca,blé tendre,300,20.58,19.355263
+2024,Casablanca,blé tendre,309,16.76,15.862261
+2025,Casablanca,blé tendre,292,20.37,20.937977
+2020,Casablanca,olivier,67,8.29,7.699819
+2021,Casablanca,olivier,67,7.3,13.516292
+2022,Casablanca,olivier,66,10.28,8.9817095
+2023,Casablanca,olivier,69,5.04,8.155211
+2024,Casablanca,olivier,68,7.22,7.5896487
+2025,Casablanca,olivier,68,6.62,7.23647
+2020,Casablanca,orge,160,12.83,12.825644
+2021,Casablanca,orge,180,37.25,28.952957
+2022,Casablanca,orge,186,12.93,16.05341
+2023,Casablanca,orge,198,15.24,16.479969
+2024,Casablanca,orge,204,12.06,15.176611
+2025,Casablanca,orge,200,20.85,17.269398
+2020,El Jadida,blé dur,36557,16.56,17.69968
+2021,El Jadida,blé dur,42385,30.42,27.789017
+2022,El Jadida,blé dur,30806,12.57,10.812082
+2023,El Jadida,blé dur,31638,22.58,18.644796
+2024,El Jadida,blé dur,27072,17.96,17.318365
+2025,El Jadida,blé dur,31690,23.75,23.402649
+2020,El Jadida,blé tendre,60014,18.83,21.399847
+2021,El Jadida,blé tendre,74184,30.98,34.57302
+2022,El Jadida,blé tendre,50808,12.64,10.298397
+2023,El Jadida,blé tendre,52955,19.99,17.103922
+2024,El Jadida,blé tendre,46946,18.37,15.492007
+2025,El Jadida,blé tendre,58289,23.02,25.025434
+2020,El Jadida,olivier,10120,5.6,8.185508
+2021,El Jadida,olivier,10330,13.14,9.983577
+2022,El Jadida,olivier,10861,7.06,9.396155
+2023,El Jadida,olivier,10711,8.72,11.2363825
+2024,El Jadida,olivier,11045,5.45,12.570289
+2025,El Jadida,olivier,10656,8.14,12.040812
+2020,El Jadida,orge,52028,20.84,17.28666
+2021,El Jadida,orge,61026,24.75,27.370209
+2022,El Jadida,orge,43172,8.38,13.030616
+2023,El Jadida,orge,43534,16.26,15.653503
+2024,El Jadida,orge,40251,16.39,15.412824
+2025,El Jadida,orge,42567,24.46,21.903202
+2020,Mohammedia,blé dur,783,17.06,17.370401
+2021,Mohammedia,blé dur,646,28.72,28.467737
+2022,Mohammedia,blé dur,659,9.67,11.01552
+2023,Mohammedia,blé dur,781,12.46,14.310422
+2024,Mohammedia,blé dur,669,16.3,15.96975
+2025,Mohammedia,blé dur,690,20.28,23.068243
+2020,Mohammedia,blé tendre,2443,19.4,21.67861
+2021,Mohammedia,blé tendre,2110,30.53,33.64044
+2022,Mohammedia,blé tendre,2018,8.52,10.802877
+2023,Mohammedia,blé tendre,2547,16.56,14.560678
+2024,Mohammedia,blé tendre,1984,17.86,20.901897
+2025,Mohammedia,blé tendre,2386,22.41,27.832203
+2020,Mohammedia,olivier,393,6.92,8.128917
+2022,Mohammedia,olivier,389,5.99,11.416831
+2023,Mohammedia,olivier,402,6.23,8.661824
+2024,Mohammedia,olivier,420,4.89,8.556719
+2025,Mohammedia,olivier,410,10.63,9.974376
+2020,Mohammedia,orge,1500,19.08,16.190847
+2021,Mohammedia,orge,1416,27.87,26.392502
+2022,Mohammedia,orge,1183,8.63,9.849831
+2023,Mohammedia,orge,1432,10.78,14.333079
+2024,Mohammedia,orge,1184,17.4,15.718853
+2025,Mohammedia,orge,1442,22.59,21.963858
+2020,Médiouna,blé dur,2878,18.05,15.550066
+2021,Médiouna,blé dur,2616,32.91,35.084606
+2022,Médiouna,blé dur,2795,10.42,13.230184
+2023,Médiouna,blé dur,2565,14.91,15.47516
+2024,Médiouna,blé dur,2584,11.19,11.225152
+2025,Médiouna,blé dur,2768,18.93,19.289867
+2020,Médiouna,blé tendre,4605,20.27,17.557798
+2021,Médiouna,blé tendre,4917,43.79,35.220222
+2022,Médiouna,blé tendre,4564,11.02,11.216648
+2023,Médiouna,blé tendre,4374,14.73,15.532148
+2024,Médiouna,blé tendre,4608,10.11,10.318647
+2025,Médiouna,blé tendre,4818,21.17,22.554377
+2020,Médiouna,olivier,802,10.15,8.60918
+2021,Médiouna,olivier,776,6.6,13.538921
+2023,Médiouna,olivier,816,4.97,9.057253
+2024,Médiouna,olivier,805,7.83,11.25612
+2025,Médiouna,olivier,847,5.62,8.78829
+2020,Médiouna,orge,2961,16.94,14.856445
+2021,Médiouna,orge,2798,28.03,32.20916
+2022,Médiouna,orge,2737,8.93,10.256555
+2023,Médiouna,orge,2724,17.03,14.106493
+2024,Médiouna,orge,2674,11.55,12.189196
+2025,Médiouna,orge,2761,19.47,18.292082
+2020,Nouaceur,blé dur,3804,19.11,19.429596
+2021,Nouaceur,blé dur,3878,29.35,24.270397
+2022,Nouaceur,blé dur,3405,8.17,12.210409
+2023,Nouaceur,blé dur,3140,10.65,10.77564
+2024,Nouaceur,blé dur,3408,18.85,18.331812
+2025,Nouaceur,blé dur,3519,18.32,18.512852
+2020,Nouaceur,blé tendre,6542,19.07,20.458313
+2021,Nouaceur,blé tendre,6593,28.33,31.008451
+2022,Nouaceur,blé tendre,5895,9.99,9.224112
+2023,Nouaceur,blé tendre,5881,11.19,9.719749
+2024,Nouaceur,blé tendre,6040,21.53,20.967163
+2025,Nouaceur,blé tendre,6384,26.28,20.310001
+2020,Nouaceur,olivier,1072,5.82,8.39424
+2021,Nouaceur,olivier,1046,13.11,10.115022
+2022,Nouaceur,olivier,1044,8.08,11.135415
+2023,Nouaceur,olivier,1054,8.73,9.954909
+2024,Nouaceur,olivier,1069,5.51,11.286664
+2025,Nouaceur,olivier,1092,12.38,10.662733
+2020,Nouaceur,orge,4617,17.02,17.818514
+2021,Nouaceur,orge,4890,28.92,23.603691
+2022,Nouaceur,orge,4696,9.3,11.117286
+2023,Nouaceur,orge,4119,10.8,9.537736
+2024,Nouaceur,orge,4041,19.84,16.90806
+2025,Nouaceur,orge,4691,18.54,17.036789
+2020,Settat,blé dur,72579,13.29,15.176248
+2021,Settat,blé dur,90011,17.78,21.474676
+2022,Settat,blé dur,60278,7.54,7.806768
+2023,Settat,blé dur,67181,9.44,11.080437
+2024,Settat,blé dur,61289,16.04,14.105412
+2025,Settat,blé dur,73090,23.16,23.92428
+2020,Settat,blé tendre,122060,14.72,19.06365
+2021,Settat,blé tendre,153516,20.46,23.01443
+2022,Settat,blé tendre,112953,8.86,7.2469873
+2023,Settat,blé tendre,115708,10.76,10.9833555
+2024,Settat,blé tendre,102444,15.07,14.908456
+2025,Settat,blé tendre,118134,28.24,25.795433
+2020,Settat,olivier,19649,10.69,14.1419525
+2021,Settat,olivier,19456,5.53,10.271919
+2022,Settat,olivier,20129,11.66,9.028818
+2023,Settat,olivier,20334,5.23,11.496195
+2024,Settat,olivier,20304,8.64,10.173828
+2025,Settat,olivier,20863,7.71,15.728665
+2020,Settat,orge,66087,13.99,15.296248
+2021,Settat,orge,77547,20.36,19.02262
+2022,Settat,orge,57688,7.41,6.33675
+2023,Settat,orge,64320,12.86,10.151829
+2025,Settat,orge,63797,28.22,21.636007
+2020,Sidi Bennour,blé dur,30865,26.94,23.549671
+2021,Sidi Bennour,blé dur,36838,33.33,28.05035
+2022,Sidi Bennour,blé dur,34756,17.41,21.739626
+2023,Sidi Bennour,blé dur,33485,28.71,19.222828
+2024,Sidi Bennour,blé dur,30853,19.46,18.625402
+2025,Sidi Bennour,blé dur,34728,20.51,21.876602
+2020,Sidi Bennour,blé tendre,45006,25.61,26.147718
+2021,Sidi Bennour,blé tendre,45968,33.69,31.669935
+2022,Sidi Bennour,blé tendre,46145,16.33,16.563028
+2024,Sidi Bennour,blé tendre,46566,17.03,19.097456
+2025,Sidi Bennour,blé tendre,51108,28.77,26.814903
+2020,Sidi Bennour,olivier,7485,6.38,10.6098
+2021,Sidi Bennour,olivier,7792,11.2,10.253976
+2022,Sidi Bennour,olivier,7985,5.9,10.766886
+2024,Sidi Bennour,olivier,8112,6.11,11.292212
+2025,Sidi Bennour,olivier,8316,10.23,10.142182
+2020,Sidi Bennour,orge,48712,23.07,20.215567
+2021,Sidi Bennour,orge,52710,35.4,26.030077
+2022,Sidi Bennour,orge,50238,15.89,15.022174
+2023,Sidi Bennour,orge,52008,18.09,18.427338
+2024,Sidi Bennour,orge,51190,17.62,18.090319
+2025,Sidi Bennour,orge,51799,22.63,20.905867

@@ -1,0 +1,15 @@
+variable,libelle,importance
+culture,Culture,0.58941364
+type_sol,Type de sol,0.11842169
+pluie_total_sept_mai_mm,Pluie de la campagne,0.088074304
+prefecture_province,Province,0.078120425
+ndvi_max_mars,NDVI de mars,0.03751012
+humidite_sol_m3m3,Humidité du sol,0.018488398
+part_irriguee,Part irriguée,0.014836422
+pluie_mar_avr_mm,Pluie mars-avr.,0.011719183
+jours_sup30c_mar_mai,Jours > 30 °C,0.008325771
+jours_gel,Jours de gel,0.007972955
+pluie_jan_fev_mm,Pluie janv.-févr.,0.0077496823
+tmax_moy_mar_avr_c,Tmax mars-avr.,0.0073061376
+annee,Année (tendance),0.0067232777
+pluie_oct_dec_mm,Pluie oct.-déc.,0.00533804

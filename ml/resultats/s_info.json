@@ -1,0 +1,24 @@
+{
+ "barrages": {
+  "Al Massira": {
+   "capacite_mm3": 2657.0,
+   "bassin": "Oum Er-Rbia"
+  },
+  "Oued El Maleh": {
+   "capacite_mm3": 9.0,
+   "bassin": "Côtiers Casablanca (El Maleh)"
+  },
+  "Sidi Mohammed Ben Abdellah": {
+   "capacite_mm3": 975.0,
+   "bassin": "Bouregreg"
+  }
+ },
+ "periodes": {
+  "entrainement": "2005 -> 1er janvier de chaque année de test (glissant)",
+  "calibration": "erreurs hors échantillon des 3 années précédentes",
+  "test": "2021-2026"
+ },
+ "niveau_intervalle": 0.8,
+ "rendement_meilleur_modele": "XGBoost",
+ "avertissement": "Données synthétiques (simulées) : résultats non réels."
+}

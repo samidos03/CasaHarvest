@@ -328,3 +328,36 @@ footer { color: var(--ch-gris); font-size: .82rem; }
   .ch-demarche .pastille { position: absolute; left: 0; top: 0; }
   .ch-demarche li:not(:last-child)::after { display: none; }
 }
+
+/* ---------------------------------------------------------------- vidéo du projet (affiche + bouton lecture) */
+.ch-video-cadre { position: relative; aspect-ratio: 16 / 9; background: #0f1a14; }
+.ch-video-cadre video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
+.ch-video-affiche {
+  position: absolute; inset: 0; border: 0; padding: 0; width: 100%; cursor: pointer; color: #fff; text-align: left;
+  background-size: cover; background-position: center;
+}
+.ch-video-voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .05) 35%, rgba(5, 25, 15, .78) 100%); }
+.ch-video-play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 92px; height: 92px; border-radius: 50%;
+  background: rgba(11, 122, 67, .94); display: flex; align-items: center; justify-content: center; font-size: 3rem;
+  box-shadow: 0 0 0 10px rgba(255, 255, 255, .22), 0 10px 30px rgba(0, 0, 0, .35); transition: transform .2s ease, background .2s ease;
+}
+.ch-video-play i { margin-left: .3rem; }
+.ch-video-affiche:hover .ch-video-play, .ch-video-affiche:focus-visible .ch-video-play { transform: translate(-50%, -50%) scale(1.08); background: var(--ch-vert-fonce); }
+.ch-video-legende { position: absolute; left: 1.4rem; right: 1.4rem; bottom: 1.2rem; display: flex; flex-direction: column; gap: .25rem; }
+.ch-video-legende .titre { font-weight: 750; font-size: 1.45rem; line-height: 1.2; text-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
+.ch-video-legende .sous { opacity: .9; font-size: .95rem; }
+.ch-video-badge {
+  align-self: flex-start; background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 999px; padding: .2rem .7rem; font-size: .8rem; font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ch-video-play { animation: ch-video-pulse 2.6s ease-in-out infinite; }
+}
+@keyframes ch-video-pulse { 0%, 100% { box-shadow: 0 0 0 10px rgba(255, 255, 255, .22), 0 10px 30px rgba(0, 0, 0, .35); } 50% { box-shadow: 0 0 0 18px rgba(255, 255, 255, .1), 0 10px 30px rgba(0, 0, 0, .35); } }
+@media (max-width: 575.98px) {
+  .ch-video-play { width: 64px; height: 64px; font-size: 2.1rem; }
+  .ch-video-legende { left: .8rem; right: .8rem; bottom: .6rem; }
+  .ch-video-legende .titre { font-size: 1rem; }
+  .ch-video-legende .sous { display: none; }
+}

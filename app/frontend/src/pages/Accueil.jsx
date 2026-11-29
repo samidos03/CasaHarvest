@@ -2,6 +2,7 @@ import { Col, Row } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { nf, useApi } from "../api";
 import CarteRegion from "../components/CarteRegion";
+import VideoProjet from "../components/VideoProjet";
 
 const couleurPluie = (p) => (p == null ? "#e9ede7" : p >= 130 ? "#2166ac" : p >= 110 ? "#67a9cf" : p >= 90 ? "#a6d96a" : p >= 70 ? "#fdae61" : "#d7301f");
 
@@ -47,6 +48,11 @@ export default function Accueil() {
           </div>
         </div>
       </section>
+
+      <div className="mb-4">
+        <div className="ch-section-titre"><i className="bi bi-camera-video me-2 text-primary" />Pourquoi CasaHarvest ? La vidéo</div>
+        <VideoProjet />
+      </div>
 
       <div className="ch-portes mb-4">
         <Link to="/citoyen" className="ch-porte citoyen">

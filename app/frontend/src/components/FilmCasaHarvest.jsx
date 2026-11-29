@@ -28,7 +28,7 @@ const ease = (x) => { const c = clamp(x); return c < 0.5 ? 2 * c * c : 1 - (-2 *
 const seg = (p, a, b) => clamp((p - a) / (b - a));
 
 /* ------------------------------------------------------------------ personnages */
-export function HajMustapha({ x, y, s = 1, bras = 0, tablette = false }) {
+function HajMustapha({ x, y, s = 1, bras = 0, tablette = false }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       <ellipse cx="0" cy="118" rx="34" ry="6" fill="#000" opacity=".12" />
@@ -55,7 +55,7 @@ export function HajMustapha({ x, y, s = 1, bras = 0, tablette = false }) {
   );
 }
 
-export function Taxi({ x, y, s = 1, roue = 0, allaoui = true }) {
+function Taxi({ x, y, s = 1, roue = 0, allaoui = true }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       <ellipse cx="80" cy="74" rx="92" ry="7" fill="#000" opacity=".15" />
@@ -85,7 +85,7 @@ export function Taxi({ x, y, s = 1, roue = 0, allaoui = true }) {
   );
 }
 
-export function Camion({ x, y, roue = 0, caisses = 6 }) {
+function Camion({ x, y, roue = 0, caisses = 6 }) {
   return (
     <g transform={`translate(${x} ${y})`}>
       <ellipse cx="95" cy="78" rx="105" ry="7" fill="#000" opacity=".15" />
@@ -109,7 +109,7 @@ export function Camion({ x, y, roue = 0, caisses = 6 }) {
 }
 
 /* ------------------------------------------------------------------ décors */
-export function Ciel({ couleur = "#bfe3f7", soleil = true, x = 820 }) {
+function Ciel({ couleur = "#bfe3f7", soleil = true, x = 820 }) {
   return (
     <g>
       <rect width="960" height="400" fill={couleur} />
@@ -117,13 +117,13 @@ export function Ciel({ couleur = "#bfe3f7", soleil = true, x = 820 }) {
     </g>
   );
 }
-export const Nuage = ({ x, y, s = 1, c = "#fff" }) => (
+const Nuage = ({ x, y, s = 1, c = "#fff" }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} fill={c}>
     <ellipse cx="0" cy="0" rx="46" ry="22" /><ellipse cx="38" cy="-10" rx="34" ry="24" /><ellipse cx="74" cy="2" rx="38" ry="20" />
   </g>
 );
 
-export function Ville({ x = 600 }) {
+function Ville({ x = 600 }) {
   const imm = [[0, 120], [44, 170], [96, 140], [150, 200], [214, 130], [262, 160], [318, 110]];
   return (
     <g transform={`translate(${x} 0)`}>

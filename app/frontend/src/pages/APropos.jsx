@@ -1,6 +1,6 @@
 import { Col, Row, Table } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import FilmProblematique from "../components/FilmProblematique";
+import VideoProjet from "../components/VideoProjet";
 import { Section } from "../components/Ui";
 
 /** Schéma « grand public » : XGBoost expliqué avec l'exemple de la tomate (prévision du 4/11/2026 à 8 semaines). */
@@ -88,8 +88,8 @@ export default function APropos() {
         </div>
       </div>
 
-      <div className="ch-section-titre"><i className="bi bi-film me-2 text-primary" />La problématique en vidéo (1 min 15)</div>
-      <div className="mb-3"><FilmProblematique /></div>
+      <div className="ch-section-titre"><i className="bi bi-film me-2 text-primary" />La problématique en vidéo</div>
+      <div className="mb-3"><VideoProjet /></div>
       <Row className="g-3 mb-3 align-items-stretch">
         <Col lg={7}>
           <Section titre="La problématique" icone="bi-question-circle" className="h-100">
@@ -97,10 +97,6 @@ export default function APropos() {
               Dans la région Casablanca-Settat, les sécheresses se succèdent : les barrages se vident, les récoltes de céréales
               s'effondrent et, au bout de la chaîne, les familles de Casablanca paient leurs fruits et légumes plus cher.
               Ces trois maillons sont d'habitude étudiés séparément ; personne ne les montre ensemble au citoyen.
-            </p>
-            <p className="small text-secondary mb-0">
-              Les chiffres de la vidéo viennent des données du projet : pluie CHIRPS, relevés publiés du barrage Al Massira,
-              statistiques HCP des céréales et bulletins du marché de gros de Casablanca.
             </p>
           </Section>
         </Col>

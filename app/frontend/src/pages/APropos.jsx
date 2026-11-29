@@ -86,10 +86,9 @@ export default function APropos() {
         <div className="d-flex flex-wrap gap-2 mt-3">
           {["Projet de Master IA/ML", "Région Casablanca-Settat", "Français · عربي", "Données 2009-2026"].map((b) => <span key={b} className="ch-badge">{b}</span>)}
         </div>
+        <div className="ch-video-ligne"><VideoProjet /></div>
       </div>
 
-      <div className="ch-section-titre"><i className="bi bi-film me-2 text-primary" />La problématique en vidéo</div>
-      <div className="mb-3"><VideoProjet /></div>
       <Row className="g-3 mb-3 align-items-stretch">
         <Col lg={7}>
           <Section titre="La problématique" icone="bi-question-circle" className="h-100">

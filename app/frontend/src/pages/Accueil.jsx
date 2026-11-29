@@ -41,6 +41,7 @@ export default function Accueil() {
             <Link to="/etudiant" className="btn btn-outline-light btn-lg px-4"><i className="bi bi-mortarboard me-2" />Espace étudiant</Link>
           </div>
           <div className="ch-chiffres">
+            <VideoProjet />
             <div><b>9</b><span>préfectures et provinces</span></div>
             <div><b>{moyPluie ? `${nf(moyPluie, 0)} %` : "…"}</b><span>de la pluie normale en 2025-26</span></div>
             <div><b>{eau.data ? `${nf(eau.data.eau.taux_pct, 0)} %` : "…"}</b><span>barrage Al Massira</span></div>
@@ -48,11 +49,6 @@ export default function Accueil() {
           </div>
         </div>
       </section>
-
-      <div className="mb-4">
-        <div className="ch-section-titre"><i className="bi bi-camera-video me-2 text-primary" />Pourquoi CasaHarvest ? La vidéo</div>
-        <VideoProjet />
-      </div>
 
       <div className="ch-portes mb-4">
         <Link to="/citoyen" className="ch-porte citoyen">

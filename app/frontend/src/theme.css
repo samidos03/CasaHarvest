@@ -206,7 +206,7 @@ footer { color: var(--ch-gris); font-size: .82rem; }
 .ch-couverture .intro { max-width: 620px; opacity: .93; font-size: 1.02rem; margin-top: .6rem; }
 .ch-couverture .btn-light { color: var(--ch-vert); font-weight: 650; }
 .ch-couverture .btn-outline-light { font-weight: 600; }
-.ch-chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-top: 1.8rem; max-width: 760px; }
+.ch-chiffres { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; margin-top: 1.8rem; max-width: 950px; }
 .ch-chiffres > div { background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22); border-radius: .9rem; padding: .7rem .9rem; backdrop-filter: blur(6px); }
 .ch-chiffres b { display: block; font-size: 1.55rem; font-family: Montserrat, system-ui, sans-serif; line-height: 1.1; }
 .ch-chiffres span { font-size: .8rem; opacity: .9; }
@@ -214,6 +214,7 @@ footer { color: var(--ch-gris); font-size: .82rem; }
   .ch-couverture { min-height: 0; background-position: 70% center; }
   .ch-couverture .contenu { padding: 1.6rem 1.3rem; }
   .ch-chiffres { grid-template-columns: repeat(2, 1fr); }
+  .ch-chiffres .ch-video-tuile { grid-column: 1 / -1; min-height: 90px; }
 }
 
 /* bandeaux des chaînes */
@@ -329,42 +330,34 @@ footer { color: var(--ch-gris); font-size: .82rem; }
   .ch-demarche li:not(:last-child)::after { display: none; }
 }
 
-/* ---------------------------------------------------------------- vidéo du projet (affiche + bouton lecture) */
-.ch-video-cadre { position: relative; aspect-ratio: 16 / 9; background: #0f1a14; }
-.ch-video-cadre video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
-.ch-video-affiche {
-  position: absolute; inset: 0; border: 0; padding: 0; width: 100%; cursor: pointer; color: #fff; text-align: left;
-  background-size: cover; background-position: center;
+/* ---------------------------------------------------------------- vidéo du projet : petite tuile, puis plein écran */
+.ch-video-tuile {
+  position: relative; overflow: hidden; text-align: left; color: #fff; cursor: pointer; min-height: 100%;
+  background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22); border-radius: .9rem;
+  padding: .7rem .9rem; backdrop-filter: blur(6px); display: flex; flex-direction: column; justify-content: flex-end;
+  transition: transform .15s ease, border-color .15s ease;
 }
-.ch-video-voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .05) 35%, rgba(5, 25, 15, .78) 100%); }
-.ch-video-play {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 92px; height: 92px; border-radius: 50%;
-  background: rgba(11, 122, 67, .94); display: flex; align-items: center; justify-content: center; font-size: 3rem;
-  box-shadow: 0 0 0 10px rgba(255, 255, 255, .22), 0 10px 30px rgba(0, 0, 0, .35); transition: transform .2s ease, background .2s ease;
+.ch-video-tuile .fond { position: absolute; inset: 0; background-size: cover; background-position: 40% center; opacity: .55; }
+.ch-video-tuile::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6, 30, 18, .85), rgba(6, 30, 18, .15)); }
+.ch-video-tuile > :not(.fond) { position: relative; }
+.ch-video-tuile .play {
+  position: absolute; top: .55rem; right: .6rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--ch-vert);
+  display: flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: 0 0 0 4px rgba(255, 255, 255, .25);
 }
-.ch-video-play i { margin-left: .3rem; }
-.ch-video-affiche:hover .ch-video-play, .ch-video-affiche:focus-visible .ch-video-play { transform: translate(-50%, -50%) scale(1.08); background: var(--ch-vert-fonce); }
-.ch-video-legende { position: absolute; left: 1.4rem; right: 1.4rem; bottom: 1.2rem; display: flex; flex-direction: column; gap: .25rem; }
-.ch-video-legende .titre { font-weight: 750; font-size: 1.45rem; line-height: 1.2; text-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
-.ch-video-legende .sous { opacity: .9; font-size: .95rem; }
-.ch-video-badge {
-  align-self: flex-start; background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .35);
-  border-radius: 999px; padding: .2rem .7rem; font-size: .8rem; font-weight: 600;
-}
+.ch-video-tuile .play i { margin-left: .12rem; }
+.ch-video-tuile b { display: block; font-size: 1.55rem; font-family: Montserrat, system-ui, sans-serif; line-height: 1.1; }
+.ch-video-tuile .txt { font-size: .8rem; opacity: .9; }
+.ch-video-tuile:hover, .ch-video-tuile:focus-visible { transform: translateY(-2px); border-color: rgba(255, 255, 255, .6); }
 @media (prefers-reduced-motion: no-preference) {
-  .ch-video-play { animation: ch-video-pulse 2.6s ease-in-out infinite; }
+  .ch-video-tuile .play { animation: ch-video-pulse 2.4s ease-in-out infinite; }
 }
-@keyframes ch-video-pulse { 0%, 100% { box-shadow: 0 0 0 10px rgba(255, 255, 255, .22), 0 10px 30px rgba(0, 0, 0, .35); } 50% { box-shadow: 0 0 0 18px rgba(255, 255, 255, .1), 0 10px 30px rgba(0, 0, 0, .35); } }
-@media (max-width: 575.98px) {
-  .ch-video-play { width: 64px; height: 64px; font-size: 2.1rem; }
-  .ch-video-legende { left: .8rem; right: .8rem; bottom: .6rem; }
-  .ch-video-legende .titre { font-size: 1rem; }
-  .ch-video-legende .sous { display: none; }
+@keyframes ch-video-pulse { 0%, 100% { box-shadow: 0 0 0 4px rgba(255, 255, 255, .25); } 50% { box-shadow: 0 0 0 8px rgba(255, 255, 255, .08); } }
+.ch-video-calque { position: fixed; inset: 0; z-index: 2000; background: #000; display: flex; align-items: center; justify-content: center; }
+.ch-video-calque video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.ch-video-fermer {
+  position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0;
+  background: rgba(255, 255, 255, .9); color: #111; font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
 }
-
-/* vidéo bord à bord : sort du conteneur et prend toute la largeur de la fenêtre */
-.ch-video-pleine { width: 100vw; position: relative; left: 50%; margin-left: -50vw; background: #000; }
-.ch-video-pleine .ch-video-cadre { aspect-ratio: auto; height: min(56.25vw, calc(100vh - 70px)); min-height: 220px; }
-.ch-video-pleine video { object-fit: contain; }
-.ch-video-pleine .ch-video-legende { left: max(1.4rem, calc(50vw - 640px)); }
-html, body { overflow-x: clip; }  /* la vidéo en 100vw ne doit pas créer de défilement horizontal */
+/* tuile seule, dans le bandeau de la page À propos */
+.ch-video-ligne { display: grid; grid-template-columns: 190px; margin-top: 1rem; }
+.ch-video-ligne .ch-video-tuile { min-height: 96px; }

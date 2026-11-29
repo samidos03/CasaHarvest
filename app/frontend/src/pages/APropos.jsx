@@ -39,6 +39,7 @@ function SchemaTomate() {
 const MODULES = [
   ["💧 Eau & sécheresse", "Indice SPI-3 du mois suivant, par zone", "Ridge (régression linéaire régularisée)", "Validation temporelle 2018-2026 : R² 0,63 à 1 mois, 76 % des sécheresses détectées"],
   ["🌾 Récolte", "Rendement du blé tendre, du blé dur et de l'orge (q/ha)", "Hybride : XGBoost + garde-fou Ridge hors des valeurs connues", "Une campagne laissée de côté : R² 0,43 ; 2026 : 26,3 Mqx prévus contre 25,8 officiels"],
+  ["🧪 Labo synthétique", "Rendement par province (2000-2025) ; taux de 3 barrages à J+7/30/90 ; autonomie en eau de Casablanca", "Ridge / forêt aléatoire / XGBoost ; gradient boosting + conformal prediction", "Données SIMULÉES : XGBoost R² 0,83 ; barrages : couverture de l'intervalle 80 % ≈ 75-86 % (validation glissante 2021-2026)"],
   ["🧺 Prix du marché", "Prix de gros hebdomadaire de 19 produits (DH/kg)", "XGBoost (un modèle par horizon, 1 à 8 semaines)", "Backtest sans fuite : erreur médiane 2,7 % à 1 semaine, 76 % des prévisions à ±10 %"],
 ];
 
@@ -50,7 +51,7 @@ export default function APropos() {
         <p className="text-secondary small">XGBoost fonctionne comme un commerçant expérimenté qui a observé 2 ans et demi de prix : il repère dans le passé des situations qui ressemblent à aujourd'hui.</p>
         <SchemaTomate />
       </Section>
-      <Section titre="Les trois modèles" icone="bi-cpu" className="mb-3">
+      <Section titre="Les modèles" icone="bi-cpu" className="mb-3">
         <Table responsive size="sm" className="ch-table-compact mb-0">
           <thead><tr><th>Module</th><th>Ce qu'il prévoit</th><th>Modèle</th><th>Fiabilité mesurée</th></tr></thead>
           <tbody>{MODULES.map((m) => <tr key={m[0]}>{m.map((c, i) => <td key={i} className={i === 0 ? "fw-semibold text-nowrap" : ""}>{c}</td>)}</tr>)}</tbody>

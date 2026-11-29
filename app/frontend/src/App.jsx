@@ -1,32 +1,13 @@
-import { Container, Nav, NavDropdown, Navbar } from "react-bootstrap";
-import { NavLink, Route, Routes, useLocation } from "react-router-dom";
+import { Container, Nav, Navbar } from "react-bootstrap";
+import { Navigate, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import Accueil from "./pages/Accueil";
-import Prix from "./pages/Prix";
-import Recolte from "./pages/Recolte";
-import Secheresse from "./pages/Secheresse";
 import APropos from "./pages/APropos";
 import Citoyen from "./pages/Citoyen";
 import Etudiant from "./pages/Etudiant";
 
-export const MODULES = {
-  autres: [
-    ["/prix", "Prix du marché de gros", "bi-basket"],
-    ["/secheresse", "Sécheresse (4 zones, version 1)", "bi-cloud-drizzle"],
-    ["/recolte", "Récolte (4 zones, version 1)", "bi-flower1"],
-  ],
-};
-
-function Menu({ titre, icone, liens, pathname }) {
-  const actif = liens.some(([to]) => pathname.startsWith(to));
-  return (
-    <NavDropdown title={<><i className={`bi ${icone} me-1`} />{titre}</>} className={actif ? "ch-menu-actif" : ""}>
-      {liens.map(([to, label, ic]) => (
-        <NavDropdown.Item key={to} as={NavLink} to={to} eventKey={to}><i className={`bi ${ic} me-2`} />{label}</NavDropdown.Item>
-      ))}
-    </NavDropdown>
-  );
-}
+/* Les anciennes pages /prix, /secheresse et /recolte sont maintenant des sections de l'espace étudiant. */
+const ANCIENNES = { "/prix": "section=prix", "/secheresse": "section=eau&onglet=secheresse", "/recolte": "section=recolte&onglet=rendement" };
 
 export default function App() {
   const { pathname } = useLocation();
@@ -49,7 +30,6 @@ export default function App() {
               <Nav.Link as={NavLink} to="/" end eventKey="/"><i className="bi bi-house me-1" />Accueil</Nav.Link>
               <Nav.Link as={NavLink} to="/citoyen" eventKey="/citoyen"><i className="bi bi-people me-1" />Espace citoyen</Nav.Link>
               <Nav.Link as={NavLink} to="/etudiant" eventKey="/etudiant"><i className="bi bi-mortarboard me-1" />Espace étudiant</Nav.Link>
-              <Menu titre="Autres analyses" icone="bi-grid" liens={MODULES.autres} pathname={pathname} />
               <Nav.Link as={NavLink} to="/a-propos" eventKey="/a-propos"><i className="bi bi-info-circle me-1" />À propos</Nav.Link>
             </Nav>
           </Navbar.Collapse>
@@ -60,9 +40,7 @@ export default function App() {
           <Route path="/" element={<Accueil />} />
           <Route path="/citoyen" element={<Citoyen />} />
           <Route path="/etudiant" element={<Etudiant />} />
-          <Route path="/secheresse" element={<Secheresse />} />
-          <Route path="/recolte" element={<Recolte />} />
-          <Route path="/prix" element={<Prix />} />
+          {Object.entries(ANCIENNES).map(([de, vers]) => <Route key={de} path={de} element={<Navigate to={`/etudiant?${vers}`} replace />} />)}
           <Route path="/a-propos" element={<APropos />} />
           <Route path="*" element={<Accueil />} />
         </Routes>
@@ -76,7 +54,7 @@ export default function App() {
           </div>
           <div className="mt-2">
             Données : CHIRPS v2.0 (pluie), ERA5-Land via Open-Meteo (sol, température), HCP via FEWS NET (récoltes), ministère de
-            l'Équipement et de l'Eau (barrages), geoBoundaries (limites). Autres analyses : voir « À propos ».
+            l'Équipement et de l'Eau (barrages), presse marocaine (prix), geoBoundaries (limites). Labo synthétique : données simulées, signalées comme telles.
           </div>
         </footer>
       </Container>

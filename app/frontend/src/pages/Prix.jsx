@@ -228,7 +228,7 @@ function OngletEvaluation() {
   );
 }
 
-export default function Prix() {
+export default function Prix({ integre = false }) {
   const produits = useApi("/prix/produits");
   const [famille, setFamille] = useState("Tous");
   const [produit, setProduit] = useState("Tomate");
@@ -242,8 +242,8 @@ export default function Prix() {
   };
   return (
     <>
-      <Hero titre="🧺 Prix du marché de gros" texte="Marché de gros des fruits et légumes et abattoirs de Casablanca — prix en DH/kg, prévus semaine par semaine par XGBoost."
-        badges={["🤖 XGBoost · 1 à 8 semaines", "📰 bulletins de Casablanca Prestations", "🌦️ saison, Ramadan, météo du Souss"]} />
+      {!integre && <Hero titre="🧺 Prix du marché de gros" texte="Marché de gros des fruits et légumes et abattoirs de Casablanca — prix en DH/kg, prévus semaine par semaine par XGBoost."
+        badges={["🤖 XGBoost · 1 à 8 semaines", "📰 bulletins de Casablanca Prestations", "🌦️ saison, Ramadan, météo du Souss"]} />}
       <Section className="mb-3">
         <Row className="g-3 align-items-end">
           <Col md="auto">

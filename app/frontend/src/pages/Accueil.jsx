@@ -76,22 +76,19 @@ export default function Accueil() {
         </Col>
         <Col lg={6}>
           <div className="d-grid gap-3 h-100">
-            <Theme to="/etudiant?onglet=pluie" icone="🌧️" titre="Précipitations (CHIRPS 2009-2026)" couleur="#1d6fa5" fond="#e3f0f9"
-              texte="Pluie de chaque province, saison par saison, et indice de sécheresse SPI." />
-            <Theme to="/etudiant?onglet=sol" icone="🌱" titre="Humidité du sol (ERA5-Land)" couleur="#0b7a43" fond="#e7f3ec"
-              texte="Le sol est-il sec ou humide ? Prévision à 1 et 2 mois." />
-            <Theme to="/etudiant?onglet=recolte" icone="🌾" titre="Récoltes de céréales" couleur="#b0721a" fond="#fbf1e0"
-              texte="Rendement du blé et de l'orge par province, zones à risque, scénarios 2027." />
-            <Theme to="/etudiant?onglet=barrage" icone="💧" titre="Barrages et risque de pénurie" couleur="#3f7280" fond="#e4f0f2"
-              texte="Barrage Al Massira : niveau dans 7, 30 et 90 jours." />
+            <Theme to="/etudiant?section=prix" icone="🧺" titre="1 · Prix et perspectives des prix" couleur="#c1272d" fond="#fbe9ea"
+              texte="Prix de gros de 19 fruits, légumes et viandes à Casablanca, prévus de 1 à 8 semaines." />
+            <Theme to="/etudiant?section=eau" icone="💧" titre="2 · Eau, sécheresse et barrages" couleur="#1d6fa5" fond="#e3f0f9"
+              texte="Pluie CHIRPS, humidité du sol, indice SPI, barrage Al Massira à 7, 30 et 90 jours." />
+            <Theme to="/etudiant?section=recolte" icone="🌾" titre="3 · Récolte de céréales et rendement" couleur="#b0721a" fond="#fbf1e0"
+              texte="Rendement du blé et de l'orge par province, simulateur climatique, scénarios 2027." />
           </div>
         </Col>
       </Row>
-      <div className="ch-card p-3 mt-4">
-        <div className="small text-secondary mb-2">Autres analyses CasaHarvest</div>
-        <div className="d-flex flex-wrap gap-2">
-          <Link className="btn btn-sm btn-outline-secondary" to="/prix">🧺 Prix du marché de gros de Casablanca</Link>
-        </div>
+      <div className="ch-card p-3 mt-4 small text-secondary">
+        Les mêmes 3 sections existent dans l'<Link to="/citoyen">espace citoyen</Link> (français et arabe, version simplifiée) et dans
+        l'<Link to="/etudiant">espace étudiant</Link> (graphiques, modèles, validation). Le « labo synthétique » de l'espace étudiant
+        entraîne les modèles sur des données simulées, signalées comme telles.
       </div>
     </>
   );

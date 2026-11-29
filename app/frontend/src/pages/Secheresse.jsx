@@ -68,14 +68,14 @@ function Serie({ zone }) {
   );
 }
 
-export default function Secheresse() {
+export default function Secheresse({ integre = false }) {
   const etat = useApi("/secheresse/etat");
   const ev = useApi("/secheresse/evaluation");
   const [zone, setZone] = useState("Settat-Berrechid");
   return (
     <>
-      <Hero titre="💧 Eau & sécheresse" texte="Suivre la sécheresse dans les 4 zones de Casablanca-Settat et prévoir le risque des prochains mois."
-        badges={["🌧️ pluie CHIRPS 2009-2026", "🌱 humidité du sol ERA5-Land", "🤖 Ridge · alerte à 1 mois"]} />
+      {!integre && <Hero titre="💧 Eau & sécheresse" texte="Suivre la sécheresse dans les 4 zones de Casablanca-Settat et prévoir le risque des prochains mois."
+        badges={["🌧️ pluie CHIRPS 2009-2026", "🌱 humidité du sol ERA5-Land", "🤖 Ridge · alerte à 1 mois"]} />}
       <Etat chargement={etat.chargement} erreur={etat.erreur}>
         {etat.data && (
           <>

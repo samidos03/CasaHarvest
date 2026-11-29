@@ -8,6 +8,10 @@ import {
 import { COULEURS, moisFr, nf, useApi } from "../api";
 import { Choix, Etat, Hero, Kpi, Section } from "../components/Ui";
 import CarteRegion from "../components/CarteRegion";
+import { BarragesSynthetiques, RendementSynthetique } from "../components/Synthetique";
+import Prix from "./Prix";
+import Recolte from "./Recolte";
+import Secheresse from "./Secheresse";
 
 const PROVINCES = ["Casablanca", "Mohammedia", "Settat", "Berrechid", "El Jadida", "Sidi Bennour", "Benslimane", "Nouaceur", "Médiouna"];
 const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
@@ -464,7 +468,13 @@ const DONNEES = [
   ["Barrage", "Apports hydriques", "Volume entrant", "ABH Oum Er-Rbia", "approx", "estimés par la pluie efficace (non publiés en série)"],
   ["Barrage", "Consommation d'eau", "Eau potable (Casablanca ≈ 225 Mm³/an) et irrigation", "Presse (Médias24)", "approx", "ordre de grandeur"],
 ];
-const STATUT = { reel: ["Réel", "reel"], approx: ["Approximation", "approx"], collecte: ["À collecter (script fourni)", "collecte"] };
+DONNEES.push(
+  ["Prix", "Prix de gros hebdomadaires", "19 fruits, légumes et viandes (DH/kg), Casablanca", "Presse marocaine (français et arabe), FAOSTAT", "reel", "bulletins hebdomadaires"],
+  ["Récolte (labo)", "Rendement synthétique", "Rendement, pluie, chaleur, NDVI, sol, irrigation : 9 provinces × 4 cultures", "Simulé (data/synthetique/)", "synth", "2000-2025 · entraînement et test des modèles"],
+  ["Barrage (labo)", "3 barrages synthétiques", "Al Massira, Sidi Mohammed Ben Abdellah, Oued El Maleh : bilan hydrique journalier", "Simulé (data/synthetique/)", "synth", "2005 → oct. 2026"],
+  ["Barrage (labo)", "Offre / demande en eau synthétique", "Stock total, demande en eau potable de Casablanca, autonomie", "Simulé (data/synthetique/)", "synth", "2005 → oct. 2026"],
+);
+const STATUT = { reel: ["Réel", "reel"], approx: ["Approximation", "approx"], collecte: ["À collecter (script fourni)", "collecte"], synth: ["Synthétique (simulé)", "synth"] };
 
 function Donnees() {
   return (
@@ -485,26 +495,53 @@ function Donnees() {
   );
 }
 
+/* 3 sections (comme l'espace citoyen) + données ; chaque section a ses onglets. */
+const SECTIONS = {
+  prix: { titre: "Prix et perspectives des prix", ic: "🧺", sous: "Marché de gros de Casablanca · XGBoost 1 à 8 semaines",
+    onglets: [["prix", "🧺 Prévision des prix"]] },
+  eau: { titre: "Eau, sécheresse et barrages", ic: "💧", sous: "Pluie, sol, SPI, Al Massira et labo synthétique",
+    onglets: [["pluie", "🌧️ Précipitations"], ["sol", "🌱 Humidité du sol"], ["secheresse", "🏜️ Sécheresse (SPI-3)"], ["barrage", "💧 Barrage Al Massira"], ["barrages-labo", "🧪 3 barrages & autonomie (synthétique)"]] },
+  recolte: { titre: "Récolte de céréales et rendement", ic: "🌾", sous: "Récoltes HCP, prévision, simulateur et labo synthétique",
+    onglets: [["recolte", "🌾 Récoltes par province"], ["rendement", "🤖 Prévoir le rendement"], ["rendement-labo", "🧪 Labo rendement (synthétique)"]] },
+  donnees: { titre: "Données et méthode", ic: "🗂️", sous: "Ce qui est réel, approché, simulé", onglets: [["donnees", "🗂️ Données & méthode"]] },
+};
+const SECTION_DE = Object.fromEntries(Object.entries(SECTIONS).flatMap(([s, v]) => v.onglets.map(([o]) => [o, s])));
+
 export default function Etudiant() {
   const [params, setParams] = useSearchParams();
-  const onglet = params.get("onglet") || "pluie";
-  const setOnglet = (k) => setParams({ onglet: k }, { replace: true });
+  // compatibilité avec les anciens liens (?onglet=pluie, ?onglet=barrage…)
+  const section = SECTIONS[params.get("section")] ? params.get("section") : SECTION_DE[params.get("onglet")] || "prix";
+  const onglets = SECTIONS[section].onglets;
+  const onglet = onglets.some(([k]) => k === params.get("onglet")) ? params.get("onglet") : onglets[0][0];
+  const aller = (s, o) => setParams({ section: s, onglet: o || SECTIONS[s].onglets[0][0] }, { replace: true });
   const [province, setProvince] = useState("Settat");
   const provs = useApi("/region/provinces");
   return (
     <>
       <Hero variante="ville" titre="🎓 Espace étudiant — Casablanca-Settat"
-        texte="Explorer les données des 9 préfectures et provinces, comparer les modèles d'apprentissage automatique et lire leurs prévisions avec leurs marges d'erreur."
-        badges={["🌧️ CHIRPS 2009-2026", "🌱 ERA5-Land", "🌾 HCP 2010-2023", "💧 Al Massira 2019-2026", "🤖 Ridge · Forêt aléatoire · XGBoost"]} />
-      <Nav variant="pills" className="ch-onglets gap-1 mb-3 flex-wrap" activeKey={onglet} onSelect={(k) => setOnglet(k)}>
-        {[["pluie", "🌧️ Précipitations"], ["sol", "🌱 Humidité du sol"], ["recolte", "🌾 Récoltes"], ["barrage", "💧 Barrages & eau"], ["donnees", "🗂️ Données & méthode"]].map(([k, l]) => (
-          <Nav.Item key={k}><Nav.Link eventKey={k}>{l}</Nav.Link></Nav.Item>
+        texte="Trois sections pour explorer les données, comparer les modèles d'apprentissage automatique et lire leurs prévisions avec leurs marges d'erreur."
+        badges={["🧺 Prix XGBoost", "🌧️ CHIRPS 2009-2026", "🌱 ERA5-Land", "🌾 HCP 2010-2023", "💧 Al Massira 2019-2026", "🧪 Labo synthétique"]} />
+      <div className="ch-sections ch-sections-4 mb-3">
+        {Object.entries(SECTIONS).map(([k, v]) => (
+          <button key={k} type="button" className={k === section ? "actif" : ""} onClick={() => aller(k)}>
+            <span className="ic">{v.ic}</span><span><b>{v.titre}</b><small>{v.sous}</small></span>
+          </button>
         ))}
-      </Nav>
+      </div>
+      {onglets.length > 1 && (
+        <Nav variant="pills" className="ch-onglets gap-1 mb-3 flex-wrap" activeKey={onglet} onSelect={(k) => aller(section, k)}>
+          {onglets.map(([k, l]) => <Nav.Item key={k}><Nav.Link eventKey={k}>{l}</Nav.Link></Nav.Item>)}
+        </Nav>
+      )}
+      {onglet === "prix" && <Prix integre />}
       {onglet === "pluie" && <Pluie province={province} setProvince={setProvince} provs={provs.data} />}
       {onglet === "sol" && <Sol province={province} setProvince={setProvince} provs={provs.data} />}
-      {onglet === "recolte" && <Recoltes province={province} setProvince={setProvince} />}
+      {onglet === "secheresse" && <Secheresse integre />}
       {onglet === "barrage" && <Barrage />}
+      {onglet === "barrages-labo" && <BarragesSynthetiques />}
+      {onglet === "recolte" && <Recoltes province={province} setProvince={setProvince} />}
+      {onglet === "rendement" && <Recolte integre />}
+      {onglet === "rendement-labo" && <RendementSynthetique />}
       {onglet === "donnees" && <Donnees />}
     </>
   );

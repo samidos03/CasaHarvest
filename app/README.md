@@ -35,10 +35,13 @@ cd app/frontend && npm run dev     # http://localhost:5173 (les appels /api sont
 | Page | Module | Modèle |
 |---|---|---|
 | Accueil | la chaîne eau → récolte → marché | — |
-| Eau & sécheresse | module 2 : SPI-3 par zone, prévision 1 à 3 mois | Ridge |
-| Récolte | module 1 : rendement des céréales, simulateur climatique | hybride XGBoost + garde-fou Ridge |
-| Prix du marché | module 3 : prix de gros hebdomadaires (19 produits) | XGBoost |
+| Espace citoyen (`/citoyen`, `?langue=ar`) | 3 sections simples en français et en arabe : prix, eau & sécheresse & barrage, récolte | — |
+| Espace étudiant (`/etudiant?section=prix\|eau\|recolte\|donnees`) | les mêmes 3 sections en détail, avec les pages ci-dessous intégrées | — |
+| ↳ Prix du marché (`Prix.jsx`) | module 3 : prix de gros hebdomadaires (19 produits) | XGBoost |
+| ↳ Sécheresse (`Secheresse.jsx`) | module 2 : SPI-3 par zone, prévision 1 à 3 mois | Ridge |
+| ↳ Prévoir le rendement (`Recolte.jsx`) | module 1 : rendement des céréales, simulateur climatique | hybride XGBoost + garde-fou Ridge |
+| ↳ Labo synthétique (`components/Synthetique.jsx`) | données SIMULÉES : 3 barrages + autonomie en eau, rendement 2000-2025 | gradient boosting + conformal, XGBoost |
 | À propos | schéma grand public, données, limites | — |
 
 Les résultats d'évaluation sont lus dans `ml/resultats/` : relancer `python ml/run_all.py` (prix) et
-`python ml/run_casaharvest.py` (récolte et sécheresse) après une mise à jour des données.
+`python ml/run_casaharvest.py` (récolte et sécheresse), `python ml/run_synthetique.py` (labo synthétique) après une mise à jour des données.

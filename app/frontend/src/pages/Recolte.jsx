@@ -162,14 +162,14 @@ function Evaluation() {
   );
 }
 
-export default function Recolte() {
+export default function Recolte({ integre = false }) {
   const options = useApi("/rendement/options");
   const [zone, setZone] = useState("Région Casablanca-Settat");
   const [culture, setCulture] = useState("Blé tendre");
   return (
     <>
-      <Hero titre="🌾 Récolte de céréales" texte="Prévoir le rendement du blé tendre, du blé dur et de l'orge à partir du climat de la campagne — dès la fin mars, trois mois avant la moisson."
-        badges={["📊 rendements HCP 2010-2023", "🌧️ pluie CHIRPS · humidité du sol ERA5-Land", "🤖 hybride XGBoost + Ridge"]} />
+      {!integre && <Hero titre="🌾 Récolte de céréales" texte="Prévoir le rendement du blé tendre, du blé dur et de l'orge à partir du climat de la campagne — dès la fin mars, trois mois avant la moisson."
+        badges={["📊 rendements HCP 2010-2023", "🌧️ pluie CHIRPS · humidité du sol ERA5-Land", "🤖 hybride XGBoost + Ridge"]} />}
       <Etat chargement={options.chargement} erreur={options.erreur}>
         {options.data && (
           <>

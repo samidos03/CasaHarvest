@@ -44,26 +44,25 @@ Captures prises sur l'application lancée en local (`http://localhost:8000`), da
 
 ## Fonctionnalités
 
-### Deux espaces pour la région Casablanca-Settat
+### Trois sections, dans deux espaces
 
-- **Espace citoyen** (`/citoyen`) : on choisit sa province et on obtient 4 cartes simples (pluie, sol, récolte, eau
-  des barrages), chacune avec un code couleur et une phrase. Disponible en **français** et en **arabe**
-  (`/citoyen?langue=ar`).
-- **Espace étudiant** (`/etudiant`) : cartes choroplèthes des 9 provinces, séries temporelles, indice SPI,
-  comparaison des modèles, importance des variables, réel vs prévu, scénarios, relevés sourcés et tableau du statut
-  des données.
+L'application est organisée autour de **3 sections**, présentes à la fois dans l'espace citoyen et dans l'espace étudiant :
 
-### Modules d'analyse
-
-**Volet campagne — région Casablanca-Settat**
-
-| Module | Page | Question | Modèle |
+| Section | Espace citoyen (`/citoyen`) | Espace étudiant (`/etudiant`) | Modèle |
 |---|---|---|---|
-| 1 · 🌾 Récolte | `/recolte` | Quel rendement de céréales cette année ? (avec simulateur climatique) | Hybride XGBoost + garde-fou Ridge |
-| 2 · 💧 Eau & sécheresse | `/secheresse` | Y aura-t-il une sécheresse dans 1 à 3 mois ? | Ridge (indice SPI-3) |
-| 3 · 🧺 Prix du marché | `/prix` | Quel prix de gros pour 19 fruits, légumes et viandes ? | XGBoost (1 à 8 semaines) |
+| 1 · 🧺 Prix et perspectives des prix | une carte par produit : prix d'aujourd'hui, flèche « va baisser / augmenter / reste stable » dans 1 ou 2 mois, fiabilité | prévision produit par produit, vue marché, backtest et importance des variables | XGBoost (1 à 8 semaines) |
+| 2 · 💧 Eau, sécheresse et barrages | par province : pluie de la saison, sol sec ou humide, barrage Al Massira et risque de pénurie | précipitations CHIRPS, humidité du sol, sécheresse SPI-3 (4 zones), Al Massira à 7/30/90 jours, **labo : 3 barrages et autonomie en eau de Casablanca** | Ridge, forêt aléatoire, XGBoost, bilan hydrique, gradient boosting + conformal |
+| 3 · 🌾 Récolte de céréales et rendement | par province : récolte 2026, dernières campagnes, scénarios 2027 selon la pluie de l'hiver | récoltes HCP par province, prévision du rendement avec simulateur climatique, **labo : rendement 2000-2025** | Hybride XGBoost + garde-fou Ridge |
 
-Les modules s'enchaînent : la sécheresse explique la récolte, la récolte pèse sur les prix.
+- **Espace citoyen** : visualisations simples (codes couleur, flèches, jauges), en **français** et en **arabe**
+  (`/citoyen?langue=ar`). Il n'utilise que des données réelles.
+- **Espace étudiant** (en français) : graphiques, comparaison des modèles, validation, réel vs prévu, et une section
+  « Données et méthode » qui indique pour chaque donnée si elle est réelle, approchée, à collecter ou synthétique.
+- **Labo synthétique** : deux onglets de l'espace étudiant entraînent les modèles sur les jeux de données **simulés** de
+  `data/synthetique/` (longues séries complètes pour tester la chaîne ML). Ils sont toujours affichés avec un
+  avertissement ; voir [docs/donnees_synthetiques.md](docs/donnees_synthetiques.md).
+
+Les anciennes adresses `/prix`, `/secheresse` et `/recolte` redirigent vers les sections de l'espace étudiant.
 
 L'application comprend aussi une page d'**accueil** (chiffres clés et la chaîne eau → récolte → marché) et une page
 **À propos** (schéma grand public, données, limites).
@@ -76,6 +75,10 @@ L'application comprend aussi une page d'**accueil** (chiffres clés et la chaîn
 | 🌱 Humidité du sol | ERA5-Land (Open-Meteo), 2009 → oct. 2026 | Ridge / forêt aléatoire / XGBoost vs persistance | R² 0,70 à 1 mois (persistance : 0,49) |
 | 🌾 Récoltes | HCP par province (FEWS NET) : blé tendre, blé dur, orge, 2010-2023 | Ridge / forêt aléatoire / XGBoost, validation « une campagne laissée de côté » | XGBoost : 6,8 q/ha d'erreur, R² 0,48 ; 2026 : 22,9 Mqx prévus (officiel : 25,8) ; zones à risque ; scénarios 2027 |
 | 💧 Barrage Al Massira | 39 relevés officiels 2019-2026 (ministère de l'Équipement et de l'Eau, via la presse) | Bilan hydrique calibré + ensemble de scénarios de pluie | Niveau à 7, 30 et 90 jours avec intervalle à 80 % ; risque de pénurie |
+| 🧪 Labo : rendement | **Synthétique**, 9 provinces × 4 cultures, 2000-2025 | Ridge / forêt aléatoire / XGBoost, test 2020-2025 | XGBoost : 2,5 q/ha d'erreur, R² 0,83 (référence « moyenne historique » : 6,8 q/ha) |
+| 🧪 Labo : 3 barrages | **Synthétique**, journalier 2005-2026 (Al Massira, Sidi Mohammed Ben Abdellah, Oued El Maleh) | Gradient boosting sur la variation du taux + conformal prediction, validation glissante 2021-2026 | Al Massira à J+30 : 0,8 point d'erreur (naïf : 2,2) ; couverture de l'intervalle 80 % : 75-86 % |
+
+Les lignes 🧪 portent sur des données **simulées** : elles vérifient la chaîne ML, ce ne sont pas des résultats réels.
 
 Figures produites par les scripts d'entraînement :
 
@@ -149,6 +152,11 @@ python ml/run_region.py                  # modèles pluie, sol, récolte, barrag
 python data/construire_casaharvest.py    # données des modules 1 et 2
 python ml/run_casaharvest.py             # modules récolte et sécheresse (m1_*, m2_*)
 python ml/run_all.py                     # module prix (XGBoost)
+
+# labo synthétique (données simulées de data/synthetique/)
+python data/synthetique/generate_synthetic_casa_settat.py     # facultatif : régénère les CSV (graine fixe)
+python data/synthetique/generate_synthetic_barrages_casa.py
+python ml/run_synthetique.py             # rendement, 3 barrages, autonomie en eau (ml/resultats/s_*), ~1 min
 ```
 
 Facultatif, sur un PC connecté à Internet : télécharger ERA5-Land par province (avec température minimale), le NDVI
@@ -166,19 +174,23 @@ CasaHarvest/
 │   ├── backend/main.py        API FastAPI : lit les données et résultats, sert le JSON et l'interface compilée
 │   └── frontend/              interface React (Vite)
 │       └── src/
-│           ├── pages/         Accueil, Citoyen, Etudiant, Secheresse, Recolte, Prix, APropos
-│           └── components/    cartes (CarteRegion, CarteSvg), chaîne animée, film de présentation, composants UI
+│           ├── pages/         Accueil, Citoyen, Etudiant (3 sections), Prix, Secheresse, Recolte (intégrées à
+│           │                  l'espace étudiant), APropos
+│           └── components/    cartes (CarteRegion, CarteSvg), labo synthétique, chaîne animée, film, composants UI
 ├── data/                      collecte et préparation des données
 │   ├── collecte_*.py          téléchargement (presse marocaine, météo, provinces…)
 │   ├── construire_*.py        construction des tables utilisées par les modèles
 │   ├── region/                9 provinces : pluie CHIRPS, climat, sols, rendements, relevés Al Massira, carte
-│   └── casaharvest/           modules 1 et 2 : rendements et climat par zone, sources HCP / FEWS NET
+│   ├── casaharvest/           modules 1 et 2 : rendements et climat par zone, sources HCP / FEWS NET
+│   └── synthetique/           jeux de données SIMULÉS (rendement, barrages, offre/demande) et leurs générateurs
 ├── ml/
-│   ├── region.py, rendement.py, secheresse.py, xgb_hebdo.py   modèles
-│   ├── run_region.py, run_casaharvest.py, run_all.py      scripts d'entraînement et d'évaluation
+│   ├── region.py, rendement.py, secheresse.py, xgb_hebdo.py, synthetique.py   modèles
+│   ├── run_region.py, run_casaharvest.py, run_all.py, run_synthetique.py      entraînement et évaluation
 │   ├── resultats/             métriques, prévisions et figures produites par les scripts
 │   └── *.ipynb                notebooks du projet
-├── docs/images/               captures d'écran de l'application (utilisées dans ce README)
+├── docs/
+│   ├── donnees_synthetiques.md   description et méthode de génération des données simulées
+│   └── images/                captures d'écran de l'application (utilisées dans ce README)
 └── requirements.txt
 ```
 
@@ -192,6 +204,9 @@ CasaHarvest/
 - **Prix** : prix de gros hebdomadaires de Casablanca extraits de la presse marocaine (français et arabe), prix
   producteur FAOSTAT.
 - **Limites administratives** : geoBoundaries (Maroc, niveau 2).
+- **Données synthétiques** (labo de l'espace étudiant uniquement) : rendement par province 2000-2025, 3 barrages et
+  offre / demande en eau de Casablanca 2005-2026, simulés par les scripts de `data/synthetique/`. Détails et passage aux
+  données réelles : [docs/donnees_synthetiques.md](docs/donnees_synthetiques.md).
 
 ## API
 
@@ -204,6 +219,7 @@ Toutes les routes sont en lecture (`GET`) et renvoient du JSON :
 | `/api/rendement/...` | module 1 : séries, prévision régionale, simulateur, évaluation |
 | `/api/secheresse/...` | module 2 : état SPI-3, séries, évaluation |
 | `/api/prix/...` | module 3 : produits, prévisions, marché, évaluation |
+| `/api/synthetique/...` | labo synthétique : `barrages` (3 retenues, autonomie) et `rendement` (données simulées) |
 
 Si un fichier de résultats manque, l'API répond `503` en indiquant le script à relancer.
 

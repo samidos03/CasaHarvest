@@ -6,6 +6,8 @@
   /api/secheresse/...              module 2 : risque de sécheresse (SPI-3, Ridge)
   /api/region/...                  région Casablanca-Settat (9 préfectures et provinces) : espace citoyen,
                                    pluie CHIRPS, humidité du sol ERA5-Land, récoltes, barrage Al Massira
+  /api/synthetique/...             « Labo synthétique » (espace étudiant) : modèles entraînés sur les données
+                                   SIMULÉES de data/synthetique/ (rendement 2000-2025, 3 barrages 2005-2026)
 
 Lancer (depuis app/backend) :  python -m uvicorn main:app --port 8000
 Si le frontend est compilé (app/frontend/dist), il est servi à la racine : http://localhost:8000
@@ -401,6 +403,51 @@ def region_barrage():
 @app.get("/api/region/evaluation-pluie")
 def region_eval_pluie():
     return lignes(lire("r_pluie_terciles.csv"))[0]
+
+
+# ======================================================================== LABO SYNTHÉTIQUE (données simulées)
+SYNTH = DATA / "synthetique"
+AVERTISSEMENT = "Données synthétiques (simulées) : ces résultats servent à tester la chaîne ML, ce ne sont pas des prévisions réelles."
+
+
+def slire(nom):
+    f = RES / nom
+    if not f.exists():
+        raise HTTPException(503, f"Résultat manquant : {nom}. Lancer python ml/run_synthetique.py.")
+    return pd.read_csv(f)
+
+
+@lru_cache
+def synth_series():
+    b = pd.read_csv(SYNTH / "barrages_casa_synthetique_journalier.csv", encoding="utf-8-sig", parse_dates=["date"])
+    od = pd.read_csv(SYNTH / "offre_demande_casa_synthetique_journalier.csv", encoding="utf-8-sig", parse_dates=["date"])
+    # une valeur par semaine (dernier relevé connu) pour alléger le JSON
+    taux = (b.pivot_table(index="date", columns="barrage", values="taux_remplissage_pct").resample("W").last()
+            .round(2).reset_index())
+    odh = (od.set_index("date")[["taux_global_pct", "stock_total_mm3", "demande_aep_casa_mm3_j", "autonomie_jours"]]
+           .resample("W").last().reset_index())
+    return lignes(taux), lignes(odh)
+
+
+@app.get("/api/synthetique/barrages")
+def synth_barrages():
+    taux, od = synth_series()
+    return {"avertissement": AVERTISSEMENT, "series_taux": taux, "offre_demande": od,
+            "metriques": lignes(slire("s_barrages_metriques.csv")), "test_j30": lignes(slire("s_barrages_test_j30.csv")),
+            "prevision": lignes(slire("s_barrages_prevision.csv")),
+            "autonomie": lignes(slire("s_autonomie_prevision.csv")), "info": jlire("s_info.json")}
+
+
+@app.get("/api/synthetique/rendement")
+def synth_rendement():
+    t = slire("s_rendement_test.csv")
+    t["production_reelle"] = t.rendement_qx_ha * t.superficie_ha
+    t["production_prevue"] = t.prevu_qx_ha * t.superficie_ha
+    annuel = (t.groupby(["annee", "culture"])[["production_reelle", "production_prevue"]].sum() / 1e6).reset_index()
+    return {"avertissement": AVERTISSEMENT, "metriques": lignes(slire("s_rendement_metriques.csv")),
+            "par_culture": lignes(slire("s_rendement_metriques_culture.csv")),
+            "importance": lignes(slire("s_rendement_importance.csv")), "test": lignes(t),
+            "production_Mqx": lignes(annuel), "info": jlire("s_info.json")}
 
 
 # ======================================================================== ACCUEIL
